@@ -30,7 +30,7 @@ CI (`.github/workflows/ci.yml`) runs the steps of `pnpm check` on every PR into 
 - **`examples/*`** are private workspace packages consuming the root via `workspace:*` — keep that link, never pin a published version. They stay out of the root `tsconfig.json` (they import the built `dist/`). `vue` covers the default runtime and `.vue` scanning, `web-component` a non-default runtime without a framework; a third example needs a path neither covers.
 - **oxc, not eslint/prettier**: `oxlint` and `oxfmt`, configured in `.oxlintrc.json` / `.oxfmtrc.json`. Hooks run `lint-staged` and `commitlint`; `README.md` and `AGENTS.md` are excluded from formatting.
 - **Conventional Commits**, enforced by commitlint. Never `--no-verify` unless explicitly asked.
-- **release-please owns the version** — never edit `version` or `CHANGELOG.md` by hand. `release-please.yml` publishes `latest` on a cut release and a prerelease on the `dev` dist-tag on every other push to `main` or `dev`, via npm Trusted Publishing (no `NPM_TOKEN`).
+- **release-please owns the version** — never edit `version` or `CHANGELOG.md` by hand. `release.yml` publishes `latest` on a cut release and a prerelease on the `dev` dist-tag on every other push to `main` or `dev`, via npm Trusted Publishing (no `NPM_TOKEN`).
 - **Workflows are thin callers** of `kirchDev/workflows`, pinned by SHA with a version comment; Dependabot bumps them. Change behaviour there, not here.
 
 ## AI & skills
