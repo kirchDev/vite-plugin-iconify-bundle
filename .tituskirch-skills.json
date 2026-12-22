@@ -16,10 +16,7 @@
     "language": "en"
   },
   "pr": {
-    "base": "dev",
-    "title": {
-      "convention": "conventional"
-    }
+    "base": "dev"
   },
   "release": {
     "promote": "auto",
@@ -40,50 +37,21 @@
   },
   "work": {
     "tracker": "github",
-    "branch": "branch:dev",
     "labels": {
-      "ready": "ai: ready",
-      "working": "ai: working",
-      "reviewRequested": "ai: review requested",
-      "reviewing": "ai: reviewing",
-      "changesRequested": "ai: changes requested",
-      "needsHuman": "ai: needs human",
-      "done": "ai: done",
-      "blocked": "ai: blocked",
-      "repo": false,
-      "needsTriage": "needs triage"
-    },
-    "review": {
-      "maxRounds": 3
+      "repo": false
     },
     "priorityLabels": [
       "priority: urgent",
       "priority: high",
       "priority: medium",
       "priority: low"
-    ]
-  },
-  "profiles": {
-    "parallel": {
-      "work": {
-        "parallel": true,
-        "concurrency": 4
-      }
-    },
-    "parallel-worktree": {
-      "work": {
-        "concurrency": 8,
-        "branch": "worktree",
-        "parallel": true
-      }
-    },
-    "parallel-worktree-queue": {
-      "work": {
-        "concurrency": 8,
-        "branch": "worktree",
-        "parallel": true,
-        "queueBranch": true
-      }
+    ],
+    "parallel": true,
+    "refine": {
+      "append": true
     }
+  },
+  "maintainRepo": {
+    "schedule": true
   }
 }
