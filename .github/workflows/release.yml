@@ -20,6 +20,8 @@ jobs:
   # A called workflow sees an environment secret only if the caller names it.
   release:
     name: Prepare or publish release
+    # dev reaches this workflow for the prerelease job below; only main releases.
+    if: github.ref_name == 'main'
     permissions:
       contents: read
       pull-requests: read
