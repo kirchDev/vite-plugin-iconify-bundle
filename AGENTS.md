@@ -35,7 +35,7 @@ CI (`.github/workflows/ci.yml`) runs the steps of `pnpm check` on every PR into 
 
 ## AI & skills
 
-- `.tituskirch-skills.json` configures the [TitusKirch skills](https://github.com/TitusKirch/skills); reconcile it with the `update-tituskirch-skills` skill. The skills are installed via the skills.sh CLI, not vendored; `pnpm skills:update` refreshes project-scoped ones.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed. Install them with the skills.sh CLI and refresh project-scoped skills with `pnpm skills:update`.
 - `.claude/settings.local.json` is per-machine and gitignored.
 
 ## Permission policy
