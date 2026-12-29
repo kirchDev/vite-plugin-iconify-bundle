@@ -38,7 +38,7 @@ jobs:
       # npm Trusted Publishing (OIDC) and the provenance attestation. No
       # NPM_TOKEN exists in this repo.
       id-token: write
-    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@ef5ac81fb15daa8306e1e18b3b791e5b59e926a6 # v0.21.0
+    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@0a717ed55ff19ce24c100bf33d61e99d1392c9ab # v0.28.0
     with:
       tag-name: ${{ needs.release.outputs.tag-name }}
 
@@ -53,6 +53,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@ef5ac81fb15daa8306e1e18b3b791e5b59e926a6 # v0.21.0
+    uses: kirchDev/workflows/.github/workflows/_publish-npm.yml@0a717ed55ff19ce24c100bf33d61e99d1392c9ab # v0.28.0
     with:
       prerelease: true
