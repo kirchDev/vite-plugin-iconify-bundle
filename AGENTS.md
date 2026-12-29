@@ -35,7 +35,7 @@ CI (`.github/workflows/ci.yml`) runs the steps of `pnpm check` on every PR into 
 
 ## AI & skills
 
-- `.tituskirch-skills.json` configures the [TitusKirch skills](https://github.com/TitusKirch/skills); reconcile it with the `tituskirch-skills-config` skill. The skills are installed via the skills.sh CLI, not vendored; `pnpm skills:update` refreshes project-scoped ones.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed. Install them with the skills.sh CLI and refresh project-scoped skills with `pnpm skills:update`.
 - `.claude/settings.local.json` is per-machine and gitignored.
 
 ## Permission policy
@@ -54,7 +54,7 @@ Check a Codex rule with `codex execpolicy check --pretty --rules .codex/rules/de
 
 Branch off `dev`, PR into `dev`; `promotion-pr.yml` keeps a draft `dev` → `main` PR open, and bumpthis releases from `main`. **Merge the promotion PR with a merge commit, never a squash** — a squash collapses the `feat:`/`fix:` commits into one `chore:` and bumpthis cuts nothing.
 
-Going main-only: remove `promotion-pr.yml`, drop both `target-branch: 'dev'` lines in `.github/dependabot.yml`, and point `pr.base`, `release.stages` and `work.branch` in `.tituskirch-skills.json` at `main`. Leave the `dev` entries in `ci.yml` and `codeql.yml`.
+To use only `main`, remove `promotion-pr.yml` and drop both `target-branch: 'dev'` lines in `.github/dependabot.yml`. Leave the `dev` entries in `ci.yml` and `codeql.yml`.
 
 ## Public repo
 
